@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Check entry-point failure outcomes on lines this pull request adds
+        uses: ./.github/actions/outcome-check
       - name: Install zsh for the zsh scripts' syntax check
         run: command -v zsh >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq zsh)
       - name: Public-tree denylist
