@@ -1,6 +1,7 @@
 name: ci
 on:
   pull_request:
+  merge_group:
 jobs:
   ci:
     # The check parses scripts and configs; it needs zsh and PyYAML, not
