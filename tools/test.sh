@@ -2,6 +2,9 @@
 # The one check: every script is valid shell and every config file parses.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# A failed read that silently becomes empty, zero or done (BIV-2243); the
+# lint is a generated copy of repo-template's and is never edited here.
+node tools/check-silent-defaults.mjs
 for f in */*.sh; do
   bash -n "$f"
   if head -1 "$f" | grep -q zsh; then zsh -n "$f"; fi
