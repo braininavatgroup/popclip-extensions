@@ -8,6 +8,7 @@ cd "$(dirname "$0")/.."
 # A failed read that silently becomes empty, zero or done (BIV-2243); the
 # lint is a generated copy of repo-template's and is never edited here.
 node tools/check-silent-defaults.mjs
+tools/check-python.sh
 for f in */*.sh; do
   bash -n "$f"
   if head -1 "$f" | grep -q zsh; then zsh -n "$f"; fi
